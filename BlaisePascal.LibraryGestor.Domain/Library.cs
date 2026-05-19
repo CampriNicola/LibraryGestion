@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -30,5 +31,33 @@ namespace BlaisePascal.LibraryGestor.Domain
             Books = new List<Book>();
         }
 
+        //Methods
+        public void AddBook(string author, string title, int year, string editor, int pages) => Books.Add(new Book(author, title, year, editor, pages));
+
+        public Book? FindBookFromTitle(string title)
+        {
+            foreach(Book b in Books)
+            {
+                if (title.ToLower() == b.Title.ToLower())
+                    return b;
+            }
+
+            return null;
+        }
+
+        public List<Book> GetAllAuthorBooks(string author)
+        {
+            List<Book> result = new List<Book>();
+
+            foreach(Book b in Books)
+            {
+                if (author.ToLower() == b.Author.ToLower())
+                    result.Add(b);
+            }
+
+            return result;
+        }
+
+        public int GetBooksNumber() => Books.Count;
     }
 }
