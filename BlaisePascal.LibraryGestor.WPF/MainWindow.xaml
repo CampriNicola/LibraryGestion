@@ -1,12 +1,86 @@
 ﻿<Window x:Class="BlaisePascal.LibraryGestor.WPF.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:BlaisePascal.LibraryGestor.WPF"
-        mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
+        Title="Gestione Biblioteca Scolastica" Height="520" Width="750" Background="#F5F5F5">
+    <Grid Margin="15">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="280"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
 
+        <StackPanel Grid.Column="0" Margin="0,0,10,0">
+            <TextBlock Text="INFO BIBLIOTECA" FontWeight="Bold" FontSize="14" Foreground="#333" Margin="0,0,0,5"/>
+            <Border Background="White" BorderBrush="#DDD" BorderThickness="1" CornerRadius="4" Padding="10" Margin="0,0,0,15">
+                <StackPanel>
+                    <TextBlock Text="Nome: Blaise Pascal Library" FontWeight="SemiBold"/>
+                    <TextBlock Text="Orario: 08:00 - 14:00" Margin="0,2,0,0" Foreground="Gray"/>
+                </StackPanel>
+            </Border>
+
+            <TextBlock Text="AGGIUNGI UN NUOVO LIBRO" FontWeight="Bold" FontSize="13" Foreground="#333" Margin="0,0,0,5"/>
+            <Border Background="White" BorderBrush="#DDD" BorderThickness="1" CornerRadius="4" Padding="10">
+                <StackPanel>
+                    <Label Content="Titolo:" Padding="0,5"/>
+                    <TextBox x:Name="TxtTitolo" Height="25" VerticalContentAlignment="Center"/>
+
+                    <Label Content="Autore:" Padding="0,5"/>
+                    <TextBox x:Name="TxtAutore" Height="25" VerticalContentAlignment="Center"/>
+
+                    <Label Content="Editore:" Padding="0,5"/>
+                    <TextBox x:Name="TxtEditore" Height="25" VerticalContentAlignment="Center"/>
+
+                    <Grid Margin="0,5,0,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0" Margin="0,0,5,0">
+                            <Label Content="Anno:" Padding="0,2"/>
+                            <TextBox x:Name="TxtAnno" Height="25" VerticalContentAlignment="Center"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Margin="5,0,0,0">
+                            <Label Content="Pagine:" Padding="0,2"/>
+                            <TextBox x:Name="TxtPagine" Height="25" VerticalContentAlignment="Center"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <Button Content="Inserisci nella Biblioteca" Click="BtnAggiungi_Click" Background="#007ACC" Foreground="White" FontWeight="Bold" Height="30" Cursor="Hand"/>
+                </StackPanel>
+            </Border>
+
+            <TextBlock x:Name="LblTotale" Text="Libri totali in biblioteca: 0" Margin="0,15,0,0" FontSize="14" FontWeight="Bold" Foreground="#007ACC"/>
+        </StackPanel>
+
+        <Grid Grid.Column="1" Margin="10,0,0,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <Border Grid.Row="0" Background="White" BorderBrush="#DDD" BorderThickness="1" CornerRadius="4" Padding="10" Margin="0,0,0,15">
+                <StackPanel>
+                    <TextBlock Text="PANNELLO DI RICERCA" FontWeight="Bold" Margin="0,0,0,5"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <TextBox x:Name="TxtQuery" Grid.Column="0" Height="28" VerticalContentAlignment="Center" Margin="0,0,5,0"/>
+                        <Button Content="Cerca per Titolo" Grid.Column="1" Click="BtnCercaTitolo_Click" Width="100" Margin="0,0,5,0"/>
+                        <Button Content="Cerca per Autore" Grid.Column="2" Click="BtnCercaAutore_Click" Width="100"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <Grid Grid.Row="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <TextBlock Text="Risultati della selezione / Archivio:" FontWeight="Bold" Margin="0,0,0,5"/>
+                <ListBox x:Name="LstRisultati" Grid.Row="1" Background="White" BorderBrush="#DDD" BorderThickness="1" AlternationCount="2"/>
+            </Grid>
+        </Grid>
     </Grid>
 </Window>
