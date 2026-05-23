@@ -37,7 +37,7 @@ namespace BlaisePascal.LibraryGestor.Domain
 
         public override string ToString()
         {
-            return $"Author : {Author}, Title: {Title}, Year: {Year}, Editor: {Editor}, Pages: {Pages}";
+            return $"Title: {Title} \n Author: {Author}, Year: {Year}, Editor: {Editor}, Pages: {Pages}";
         }
 
         public string GetReadingHours()
